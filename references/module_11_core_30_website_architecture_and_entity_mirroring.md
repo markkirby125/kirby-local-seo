@@ -15,7 +15,8 @@ To prevent architectural conflict across local builds, select the site topology 
 | Deployment Stage | Target Architecture | Canonical Specification | When to Deploy |
 |---|---|---|---|
 | **Stage 1: Greenfield / Micro-Budget Launch** | **5-Page Lean Site** | Module 4 §4.2 & [`kirby-scrappy-local-launch`](../../kirby-scrappy-local-launch/SKILL.md) | Brand-new domain, single primary trade, <$100 launch budget, rapid 7-day validation. |
-| **Stage 2: Established Multi-Service / City Domination** | **Core 30 Sitemap** | **Module 11 (This Module)** | Established operator, multiple secondary GBP categories, competitive metropolitan/suburban market, scaling into AI Overviews and Ask Maps. |
+| **Stage 1.5: Single-GBP Proven Local Operator** | **21-Page Blueprint + 6-Page Trust Arch** | **Module 11 §11.5–§11.6** | Single GBP local trades/services operator scaling proven towns + job proof without doorway bloat (`seo.local.location_pages_and_shingling`, `seo.local.service_pages_and_trust`). |
+| **Stage 2: Established Multi-Service / City Domination** | **Core 30 Sitemap** | **Module 11 §11.2–§11.4** | Established operator, multiple secondary GBP categories, competitive metropolitan/suburban market, scaling into AI Overviews and Ask Maps. |
 
 ---
 
@@ -88,3 +89,52 @@ Every service page inside the Core 30 architecture must adhere to a strict 6-blo
   * *First-Screen Conversion Chrome:* Pair dual **Call + Book Online** first-screen buttons (for Stage 2 Core 30 pages, except [`kirby-text-first-cro`](../../kirby-text-first-cro/SKILL.md) §6.3 premium/high-status CTA withholding; single primary CTA remains valid for Module 4 §4.2 Day-1 5-page Service Page 1 unless Stage 2 conversion parity is applied) with **"From"** price + next live booking slot (never fabricated; omit if no live source) and the Linear 4-Step Customer Journey above (§21.1 item 4's 3-step scope block is an optional compact variant that does not replace the 4-step journey).
   * *Credentials & Proof:* Display real regulator-published trade accreditation numbers (`Gas Safe`, `SRA`, `GDC` where applicable + verified technician names/photos with consent per Module 6 §6.7).
   * *Local Coverage Widget & Tier Scoping:* Pair an interactive **zip/postcode lookup (matching Gate 0-served areas with no unneeded PII retention) + local map** (banning 50-town footers while preserving Rule 7 neighbor links), scoping service+town `<h1>` — distinct from `<title>` — and postcode lookup to pages that target a named town (Tier 3 geo-hubs and town-specific local geo service pages per Module 3 §3.6); Tier 1/Tier 2 pages follow §11.3 item 1 as written.
+
+---
+
+### **11.5 The 21-Page Local Blueprint & Two-Gate `/areas/` Hub (Kasra Dash, Dec 2026)**
+
+*Canonical `agent-kb` node: `kb_get("seo.local.location_pages_and_shingling")`.*
+
+For single-GBP local operators, build a lean **21-Page Blueprint** before scaling to Core 30 so every URL carries real job proof and zero doorway bloat:
+
+| Group | Count | Mandatory Specification |
+| :--- | :--- | :--- |
+| **Homepage** | `1` | Owns the **base town** for a single GBP (**ban duplicate base-town slug**); dual CTAs + price + availability above the fold; flat slugs permitted sitewide. |
+| **Core Service Pages** | `4` | **400–500w** scannable copy (no 3,000w bloat), **plain-text** accreditation/registration numbers, direct link to `/how-our-prices-work` beside the Call CTA. |
+| **Trust Pages** | `3–6` | Core About/Team, Reviews, Contact (real address + **real local phone**, never a call-tracking line replacing NAP; zero `AggregateRating`/`Offer` JSON-LD) — expanded to the **6-Page Trust Architecture** (§11.6). |
+| **Proven Location Pages** | `6–7` | Closest proven towns with real job photos + suburb-matching reviews (passing `>=60%` unique & `<25%` 8-word shingle overlap; town-swap = doorway; 2mo 0 visits = collapse). |
+| **`/areas/` Staging Hub** | `1` | Lists `10–15` secondary towns (`20–40mi` radius) with service map + concise summaries — zero crawl bloat. **Two-Gate Promotion Rule:** keep a town parked on `/areas/` until **BOTH** (a) completed jobs/photos exist in that town **AND** (b) GSC shows query demand; scale new location pages only with real job velocity under a single-variable change log. |
+| **Completed Job Pages** | `5+` | Unique `<h1>`, job brief, materials used, authentic photos with `ImageObject` JSON-LD, real price bracket, matching customer review, and exact-match anchors to parent service + location pages. |
+
+---
+
+### **11.6 The 6-Page Trust Architecture, Claims-vs-Proof & Dec 2026 Registry Verification**
+
+*Canonical `agent-kb` nodes: `kb_get("seo.local.service_pages_and_trust")`, `kb_get("seo.core_updates.dec2026_entity_and_topical_map")`.*
+
+1. **The 6-Page Trust Architecture (Mandatory for Local Service Entities):**
+   - `/how-our-prices-work` — Exact call-out fee, first-hour increment, fixed-price scope boundaries, and **3 real example job costs**; **link directly beside the Call CTA button on every service page**.
+   - `/about` — Official founding date, years trading, verified review scores, and **indexable plain-text** license/registration numbers (never buried only in a footer logo or PDF).
+   - `/team` — Real photographs and verifiable details of actual staff (LLMs and buyers verify who actually works there).
+   - `/reviews` — Mirror Google + third-party directories (e.g., Which?, Checkatrade, Trustpilot) with **outbound links to the source profiles** (no `AggregateRating`/`Review` JSON-LD).
+   - `/what-happens-when-you-call` — Who answers the phone, exact arrival window, and the engineer's first step on site.
+   - `/contact` — Physical address, **real local phone** (never a tracking line replacing NAP), and **3P-identical operating hours** (matching GBP and all third-party directories identically — never claim `24/7` on `/contact` if directories say closed Sundays).
+
+2. **Claims-vs-Proof Table (Replace Vague Marketing Adjectives with Verifiable Evidence):**
+
+| Generic Claim (Ban) | Verifiable Proof (Require) |
+| :--- | :--- |
+| "Fast / 60-minute arrival" | **Last month's actual average arrival time** |
+| "Clean & tidy engineers" | **3 real photos of completed, clean job sites** |
+| "Fixed / transparent pricing" | **3 real example job prices** (e.g., burst pipe, blocked drain, boiler fault) |
+| "Fully accredited" (footer logo/PDF) | **Registration or license number as indexable plain text** |
+
+3. **Review Attribute Mining (1–3★ & Mixed-4★ Negative Neutralization):**
+   - Extract `3–5` recurring positive customer strengths from 5★ reviews to anchor service-page proof blocks.
+   - Mine **1–3★ and mixed-4★ reviews** (yours and local rivals') for negative LLM attributes (e.g., `"hidden fees"`, `"charged full hour for 5 minutes"`, `"no-show"`) and **explicitly neutralize each one** inside `/how-our-prices-work` and `/what-happens-when-you-call`.
+
+4. **Dec 2026 Registry Claim-Mismatch Fixes (Registries Override Self-Claims):**
+   - Live AI vetting (ChatGPT/Gemini) cross-checks Companies House, director histories, filing dates, Trustpilot, and scam checkers directly against website claims; failing 1 attribute triggers **exclusion, not demotion**.
+   - **`sole_trader_to_ltd_gap`:** If the site claims "15 years' experience" while the Ltd company incorporated 2 years ago, explicitly state *"Trading since [Year]; incorporated as Ltd in [Year]"*, link directly to the **Companies House** profile, document the founder's career timeline on `/about`, and mirror `foundingDate`, `founder`, and `sameAs` in JSON-LD.
+   - **`warranty_gt_company_age`:** Never offer a 10-year guarantee from a 2-year-old Ltd unbacked — either cap the guarantee to the entity's verifiable track record **or** back it with a **named insurance-backed guarantee provider** linked directly on the service page.

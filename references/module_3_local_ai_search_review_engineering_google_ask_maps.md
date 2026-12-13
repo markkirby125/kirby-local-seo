@@ -438,7 +438,7 @@ Every GBP location page must function as an **independent silo root** with its o
 ```
 
 * **Zero Shared Service URLs:** No two location silos may share a child service page. `/locations/houston/termite-control/` and `/locations/dallas/termite-control/` are entirely separate URLs with entirely separate copy.
-* **Copy Differentiation Requirement:** Each location's child service pages must satisfy the 50% unique copy threshold (§3.11 E) and pass the Pre-Publishing Acid Test (`kirby-aiseo-skill` §2.32B). The four-pillar geographical differentiation standard (§3.6.4) provides the structural framework for achieving this.
+* **Copy Differentiation Requirement:** Each location's child service pages must satisfy the `>=60%` unique copy & `<25%` 8-word shingle overlap threshold (§3.11 E, Module 7 §7.5) and pass the Pre-Publishing Acid Test (`kirby-aiseo-skill` §2.32B). The four-pillar geographical differentiation standard (§3.6.4) provides the structural framework for achieving this.
 * **Internal Link Containment:** Each silo's internal links flow vertically: silo root ↔ child category pages ↔ child sub-service pages. Cross-silo horizontal links between location silos (e.g., Houston termite page linking to Dallas termite page) are prohibited — they bleed geographic entity signal and trigger cross-market cannibalization.
 
 #### C. The Authority Compounding Exception
@@ -464,7 +464,7 @@ For existing multi-location domains operating on the shared service page anti-pa
 - [ ] Validate internal link containment: vertical flow only within each silo; zero cross-silo horizontal links.
 - [ ] Apply the authority compounding exception (§3.8) only to domains where existing locations are properly siloed.
 - [ ] Prioritize retrofit by the commercial value matrix (Tier 1 → Tier 2 → Tier 3).
-- [ ] Ensure every new child service page passes the 50% unique copy threshold (§3.11 E) and Pre-Publishing Acid Test (`kirby-aiseo-skill` §2.32B).
+- [ ] Ensure every new child service page passes the `>=60%` unique copy & `<25%` 8-word shingle overlap threshold (§3.11 E, Module 7 §7.5) and Pre-Publishing Acid Test (`kirby-aiseo-skill` §2.32B).
 
 ---
 
@@ -557,7 +557,7 @@ The migration from proximity-based local ranking to AI-mediated evaluation (§3.
 - [ ] For each target sub-market, write Pillar 4 operational lived-in proof referencing colloquial local landmarks, dispatch logistics, and seasonal service patterns.
 - [ ] Apply the differentiation test to every pillar: if the content could be copy-pasted to a different sub-market without modification, rewrite it.
 - [ ] Cross-reference location page claims against the review corpus (§3.1) to ensure Ask Maps / Gemini cross-validation readiness.
-- [ ] Verify each location page meets the 50% unique copy threshold (§3.11 E) using four-pillar content as the differentiation engine.
+- [ ] Verify each location page meets the `>=60%` unique copy & `<25%` 8-word shingle overlap threshold (§3.11 E, Module 7 §7.5) using four-pillar content as the differentiation engine.
 
 ---
 
@@ -764,8 +764,8 @@ Service Area Businesses (SABs) that operate without a public physical storefront
              ├── /computer-repair/sunningdale/
              └── /computer-repair/bracknell/
   ```
-* **The "Net New Local Data Test" (50% Differentiation Rule):** Publishing 20 templated pages with programmatically swapped city names triggers Google's Scaled Content Abuse classifiers, resulting in sitewide de-indexing.
-  * Every location page must demonstrate **at least 50% unique copy**.
+* **The "Net New Local Data Test" (`>=60%` Unique / `<25%` 8-Word Shingle Rule):** Publishing 20 templated pages with programmatically swapped city names triggers Google's silent fingerprint deduplication and Scaled Content Abuse classifiers, collapsing pages back to the homepage or de-indexing them.
+  * Every location page must demonstrate **`>=60%` unique post-strip copy AND `<25%` 8-word shingle overlap** (after stripping nav, footer, and forms; watch for the AI paraphrase paradox — `5%` raw overlap still fails semantically if structure/claims repeat; verify live with the 5-minute collapse check in Module 7 §7.5).
   * If you cannot write genuinely unique, non-duplicable details about serving that specific town—local infrastructure nuances, estate names, authentic job references—**do not publish the page**.
 * **Neighborhood landing-page copy:** Do not specify H1 or localized FAQ blocks here. Those rules live in **Module 11 §11.3** (title and H1 parity, conversational FAQ); location differentiation lives in **Module 7 §7.4**.
 
@@ -773,7 +773,7 @@ Service Area Businesses (SABs) that operate without a public physical storefront
 - [ ] Identify secondary and tertiary regional cities with high commercial demand and fragmented competition.
 - [ ] Deploy the Star Method: rank the central secondary hub before launching radial satellite pages.
 - [ ] Implement Hierarchical Pyramid URLs (`/service/city/`) for all Service Area Business satellite pages.
-- [ ] Enforce the Net New Local Data Test: verify $\ge 50\%$ unique copy and genuine local proof before publishing.
+- [ ] Enforce the Net New Local Data Test: verify `>=60%` unique copy, `<25%` 8-word shingle overlap, and genuine local proof before publishing (Module 7 §7.5).
 - [ ] Structure neighborhood pages per Module 11 §11.3 (H1 and FAQ) and Module 4 §4.3 (neighborhood content).
 - [ ] Build static flat HTML sites deployed on Cloudflare Pages for sub-50ms TTFB and perfect Core Web Vitals.
 - [ ] No cross-linking between regional properties (§3.11 D); disclose common ownership on each site.
@@ -906,7 +906,7 @@ Google Maps is undergoing a fundamental algorithmic shift from proximity-based r
 * **The Problem It Solves:** LLM engines fail to accurately count reviews on secondary social platforms (latency/miscount). A structured, crawlable summary site gives AI engines clean, explicit proof of customer sentiment volume and distribution. The aggregated customer reviews, linked back to their originals, are the corroboration (entity trinity, `kirby-aiseo-skill` Module 2 §2.42 doctrine); the site itself is brand-owned and disclosed as such, so it is not itself third-party evidence.
 * **Disclosure Rule (16 CFR §465.6, §465.7(b)):** A brand-owned review site must be identified as brand-owned on every page of the domain (§465.6) and must not selectively include or omit reviews (suppression, §465.7(b)); it is not independent third-party corroboration.
 * **Sourcing Rule:** Aggregate only **genuine, verifiable reviews that already exist on-platform**. Summarize with attribution and link back to originals rather than republishing full text where platform ToS restrict reproduction (Google Maps/Yelp content terms). Fabricating or padding summary content classifies the whole domain as astroturfing and jeopardizes the linked platforms' trust.
-* **Copy Rule:** Any paraphrased review text must satisfy the §3.11E unique-copy standard (≥50% unique copy per page); do not mirror review text verbatim at scale.
+* **Copy Rule:** Any paraphrased review text must satisfy the §3.11E unique-copy standard (`>=60%` unique copy & `<25%` 8-word shingle overlap per page); do not mirror review text verbatim at scale.
 * **Caution:** Domain + maintenance overhead per brand; keep the site technically minimal (static HTML) and refresh counts on the Module 6 recurring maintenance loop.
 
 ---

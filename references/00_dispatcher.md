@@ -14,6 +14,13 @@ This skill handles Local AI Search & Review Engineering.
 - **Module 11: The Core 30 Website Architecture & Entity Sitemap Blueprint (Caleb Ulku)** -> Read `./module_11_core_30_website_architecture_and_entity_mirroring.md`
 - **Module 12: Continuous-Take Video Verification, Address Denial Recovery & Support Governance** -> Read `./module_12_continuous_take_video_verification_and_sab_support.md`
 
+## Canonical `agent-kb` Ground Truth
+Pull live rules via `agent-kb` MCP before diverging from defaults:
+- `kb_get("seo.local.location_pages_and_shingling")` — 8-word shingle near-dup floor (`>=60%` unique & `<25%` shingle), 21-Page Blueprint, `/areas/` Two-Gate hub, and 60d post-index 3-branch triage.
+- `kb_get("seo.local.service_pages_and_trust")` — 6-Page Trust Architecture, Claims-vs-Proof, 400–550w urgent service copy, and 1–3★/mixed-4★ negative review mining.
+- `kb_get("seo.core_updates.dec2026_entity_and_topical_map")` — Dec 2026 4-part binary exclusion, `sole_trader_to_ltd_gap` & `warranty_gt_company_age` registry claim fixes.
+- `kb_get("seo.ops.tiered_links_pr_and_entity_defense")` — Phone Lock, complete `sameAs` hijack defense, and GBP Google-account blast-radius isolation.
+
 ## Owner Confirmation Gate
 Before submitting any edit that is hard to undo on a live Google Business Profile (business name, primary category, address or map pin, primary phone number, website URL, or a "Moved" / "Permanently Closed" suggestion on any listing), show the business owner the exact old and new value and get their explicit confirmation. Do not submit on inferred consent. Restoring an owner-approved value after an unauthorised third-party edit (Module 6 §6.9) needs no new confirmation.
 

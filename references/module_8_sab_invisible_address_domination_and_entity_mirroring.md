@@ -34,12 +34,14 @@ This module codifies the exact 7 pillars used to overcome the reported invisible
    - **The Negative Review Conversion Script**: Never argue with a negative reviewer. Write an apologetic public response that takes accountability and moves the dispute offline, using the compliant structure in Module 10 §10.1 (wording, PII limits and the phone rule live there; drafting lives in [`kirby-gbp-review-replies`](../../kirby-gbp-review-replies/SKILL.md)). The response is not written for the unhappy customer—it is proof for prospective callers that ownership takes accountability.
 3. **Clean GBP Services Configuration**:
    - Explicitly list distinct service entities (`Utility Shed`, `Custom Shed Building`, `Barn Design`) without keyword stuffing.
-4. **Header Phone & NAP Parity**:
-   - The phone number displayed in the website header must match the primary GBP phone number digit-for-digit (`556-0290`). Phone discrepancies trigger Knowledge Graph entity hesitation.
+4. **Header Phone, NAP Parity & Phone Lock:**
+   - The phone number displayed in the website header must be the **real local phone number** (never replace NAP with a call-tracking line) and match the primary GBP phone number digit-for-digit (`556-0290`). Enforce **Phone Lock** (`kb_get("seo.ops.tiered_links_pr_and_entity_defense")`): place the exact phone number next to the brand/founder name in visible copy + JSON-LD schema and complete `sameAs` across Yelp, Apple, GBP, and Facebook pointing back to the core domain (missing `sameAs` enables call hijacking).
+   - **3P-Identical Hours:** Match `/contact` operating hours identically across GBP and all third-party directories (never claim `24/7` on-site if directories list closed Sundays).
 5. **Live Google Review Embeds**:
    - Embed Google's live review widget directly on the homepage above the fold. Do not rely on copy-pasted static text testimonials, which carry near-zero trust with prospective buyers and AI algorithms. Use the embed instead of `AggregateRating` or `Review` markup; the sitewide ban on that markup for the business's own reviews and prices is in Module 6 §6.10. The embed gives trust, not review stars in search.
-6. **Transparent Base Pricing & Cost Drivers (Crucial for AI Overviews)**:
-   - Publish base price tiers and upgrade cost drivers on-page per [`kirby-text-first-cro`](../../kirby-text-first-cro/SKILL.md) §17.
+6. **Transparent Base Pricing, Claims-vs-Proof & Negative Review Mining (Crucial for AI Overviews)**:
+   - Publish base price tiers and upgrade cost drivers on-page per [`kirby-text-first-cro`](../../kirby-text-first-cro/SKILL.md) §17 and link `/how-our-prices-work` directly beside the Call CTA on every service page (Module 11 §11.6).
+   - Replace vague adjectives with **Claims-vs-Proof** (actual last-month average arrival time, 3 clean completed job-site photos, 3 real example job prices, indexable plain-text license/reg numbers) and mine **1–3★ / mixed-4★ reviews** to neutralize negative LLM attributes (`hidden fees`, `full hr for 5m`) inside `/how-our-prices-work` and `/what-happens-when-you-call`. Reconcile Dec 2026 registry gaps (`sole_trader_to_ltd_gap`, `warranty_gt_company_age`) per Module 11 §11.6.
    - **Why Pricing Captures Local AI Overviews**: When searchers ask conversational local queries (*"How much does it cost to build a shed in Cleveland?"*), Google reportedly pulls direct answers from local websites featuring explicit pricing tables (reported, single-source, unverified; not "only" one site), citing the business directly in AI Overviews and Google Ask Maps.
 7. **Linear 4-Step Customer Process**:
    - Replace corporate platitudes with the 4-step linear customer journey defined in [`kirby-text-first-cro`](../../kirby-text-first-cro/SKILL.md) §1.6.

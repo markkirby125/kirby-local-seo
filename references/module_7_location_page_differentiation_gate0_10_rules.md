@@ -2,8 +2,8 @@
 
 *Source: Nico | AI Ranking — "Google Just Accidentally Created A HUGE OPPORTUNITY For Your Local Business SEO" (September 2026 spam update + Oct 1, 2026 AI Content & Metadata Guidelines)*
 
-### **7.1 Threat Model: Programmatic Location Sprawl**
-The September 2026 spam update targets low-effort programmatic location pages — sites generating "one page per town/zip code" by spinning or swapping city names on a shared template. Google now treats template-identical location sets as **doorway pages**, demoting them algorithmically and stranding them in `Crawled - currently not indexed`. Pages sharing **>50% identical substance** are classified as duplicates regardless of how or when they were published. Sources disagree on the exact start and end dates of this update, so this module cites the month only; the rules below do not depend on a date.
+### **7.1 Threat Model: Programmatic Location Sprawl & 8-Word Shingle Deduplication**
+The September 2026 spam update and Dec 2026 near-duplicate classifiers target low-effort programmatic location pages — sites generating "one page per town/zip code" by spinning or swapping city names on a shared template. Google treats template-identical location sets as **doorway pages** and applies silent fingerprint deduplication + crawl cutoff (no manual action required), stranding pages in `Crawled - currently not indexed` or collapsing town queries back to the homepage. Any single matching fingerprint can trigger silent collapse. Measure uniqueness using **8-word shingling after stripping nav, footer, and forms** (control template floor = `20–23%` raw; failing 21-page case = `78.7%` raw / 77 of 102 pages identical / `12–14%` unique; winning 46-page case = `22%` raw / `61–66%` unique). Enforce **`>=60%` unique substance AND `<25%` 8-word shingle overlap** (`<15–20%` unique = imminent collapse risk — merge or rewrite). Sources disagree on the exact start and end dates of the Sept 2026 rollout, so this module cites the month only; the rules below do not depend on a date.
 
 ### **7.2 Algorithmic Realities (What Provides No Protection)**
 None of the following defenses work. Do not sell them, buy them, or build around them:
@@ -25,13 +25,13 @@ Score every location page against Rules 1–9 before publishing; **Rule 10 is po
 
 | # | Rule | Pass Criterion |
 |---|---|---|
-| 1 | 50% Substance Variance | ≥50% of body content is area-specific; passes the Swap Test (§7.5) |
+| 1 | `>=60%` Unique & `<25%` 8-Word Shingle Overlap | `>=60%` of post-strip body content is area-specific AND `<25%` 8-word shingle overlap (after stripping nav, footer, forms); passes the Swap Test & 5-min Collapse Check (§7.5) |
 | 2 | Unique Per-Page Schema | Distinct `Service` JSON-LD per page: this page's `serviceType`, `areaServed` = this town, `url` = this page, `provider` → single canonical entity `@id` (`{site}/#organization`, typed `LocalBusiness` or a subtype such as `Locksmith`); that entity node is identical on every page (same `@id`, site-root `url`, `name`, `telephone`, `hasMap` and `sameAs` per Module 6 §6.10, and, where the business publishes them, `address` (with `geo` only alongside it; omit both for a service-area business that hides its address, Module 6 §6.8) and `openingHoursSpecification`), with no per-locality value on any property: a site-wide `areaServed` is fine, a per-town one is not. No `AggregateRating` or `Review` node for reviews about the business and no `AggregateOffer` or `Offer` node for its prices on service or local pages (Module 6 §6.10; genuine ecommerce product offers are the carve-out, `../../kirby-aiseo-skill/SKILL.md` §2.49). At deploy this clause is a human-review flag, not a structural pass/fail (`../../kirby-seo-deployment/SKILL.md` Module 19 §19.3). Validates clean on validator.schema.org |
 | 3 | Unique Geo-Photographs | Genuine on-site job photos per location (e.g. `round-rock-water-heater-install.jpg`); alt text describes the actual image honestly — never label stock/AI photos as "our team" |
 | 4 | Area-Specific Polygon Map | Lazy-loaded map embed for the target suburb/town polygon — never the same central-office pin repeated |
 | 5 | Real Transit/Travel Commitments | Exact drive times from HQ with operational commitments ("20 minutes from Round Rock via I-35; same-day service if called before 2 PM") |
 | 6 | Natural Local Landmarks | 1–3 real reference points woven into contextual sentences ("older homes around Old Town", "off Highway 79 near the Dell Diamond") — no bottom-of-page landmark spam lists |
-| 7 | Hyperlocal Neighbor Linking | 2–4 genuine adjacent-suburb pages interlinked with travel notes ("Georgetown, 15 min north"), linking up to the service hub and parent areas directory. Keep the pages under one `/locations/[city]/` subfolder (the skill's existing location-silo path; `[city]` is a placeholder for a slugified town name, not a literal path segment), and create one only for a town that passes Gate 0 (a convention that supports the anti-doorway stance, not a ranking lever). This rule covers pages on the same domain only; never link between separate regional sites (Module 3 §3.11 D) |
+| 7 | Hyperlocal Neighbor Linking & Clean Slug Taxonomy | 2–4 genuine adjacent-suburb pages interlinked with travel notes ("Georgetown, 15 min north"), linking up to the service hub and `/areas/` staging hub. **Flat slugs** (e.g., `/{service}-{town}/` or `/{town}/`) and clean `/locations/[city]/` subfolders are both permitted for towns passing Gate 0; **ban a duplicate base-town slug for a single-GBP business** (the homepage owns the primary HQ/base town — creating a separate `/locations/[base-town]/` cannibalizes the homepage). Never link between separate regional sites (Module 3 §3.11 D) |
 | 8 | Location + Job Customer Proof | Display reviews that quote BOTH the exact suburb AND the specific service performed |
 | 9 | Social Video Footprint | 15–30s on-site shorts (TikTok/Reels) with spoken + on-screen local mentions, geotags, local hashtags — embedded or linked on the page |
 | 10 | GSC Indexation Hygiene *(post-publish)* | Monitored via Search Console; sustained `Crawled - currently not indexed` = differentiation deficit across Rules 1–7 → §7.7 routing |
@@ -40,8 +40,8 @@ Score every location page against Rules 1–9 before publishing; **Rule 10 is po
 1.  Swap the town name with an adjacent town you also serve.
 2.  If the page still reads coherently, it contains no area-specific substance — **it fails**.
 3.  Area-specific substance means content that cannot be transplanted: local housing stock (age, construction type), specific local water/soil/climate issues, municipal regulations and permit regimes (including council permit lead-times and utility constraints), named infrastructure, real job histories in that town.
-4.  Quantify: if less than 50% of the substantive body is transplant-resistant, rewrite before publishing. Bulk enforcement of this test is automated pre-deployment: `../../kirby-seo-deployment/SKILL.md` Module 19.
-5.  Threshold reconciliation: §7.1's ">50% identical substance" is Google's enforcement classifier (shared template boilerplate counts toward identical substance); this §7.5 variance test is your authoring standard. Because boilerplate inflates the identical-substance ratio above the area-specific ratio, author to a clear majority of area-specific substance and treat 50% as the floor, never the target.
+4.  **Quantify with 8-Word Shingling (Post-Strip):** Strip navigation, footer, and forms, then compute 8-word shingle overlap and unique-substance share. Require **`>=60%` unique substance AND `<25%` 8-word shingle overlap** before publishing (`<15–20%` unique = collapse risk — merge or rewrite). Bulk enforcement of this test is automated pre-deployment: `../../kirby-seo-deployment/SKILL.md` Module 19.
+5.  **AI Paraphrase Paradox & 5-Minute Collapse Check:** Beware the **AI paraphrase paradox** — spinning identical page skeletons through an LLM can drop raw shingle overlap to `~5%` while still failing semantically because every section makes the exact same claims with swapped adjectives. Verify live estates with the **5-minute collapse check**: search `[primary service] + [largest target city]` in incognito; if the **homepage ranks** while the dedicated city page is **absent from the top 30**, Google has silently collapsed/deduplicated the location page.
 
 ### **7.6 Local Proof Vector SOPs**
 *   **Suburb + Job Review Selection (Rule 8):** Rule 8 is a selection rule, not a request: ask every customer the neutral invitation in Module 3 §3.1 and never request the suburb, the service or any other content. Surface reviews on the matching location page only where the review itself already names both the suburb AND the service. Never transplant a review onto a town where the job did not occur.
@@ -59,9 +59,9 @@ Score every location page against Rules 1–9 before publishing; **Rule 10 is po
 1.  Eliminate Gate 0 failures first: prune or 301 pages for non-serviced towns into the nearest genuinely-serviced page.
 2.  Rewrite Rule 1 failures (substance variance) before touching Rules 2–9 — evidence vectors cannot rescue thin substance.
 3.  Layer schema, photos, maps, and proof vectors onto surviving pages.
-4.  Execute fixes only after the rollout is marked complete on status.search.google.com **plus at least 7 days** (Nov 2026 core update: Nov 10 – ~Nov 24; freeze through ~Dec 1; canonical freeze rule `../../kirby-seo-telemetry/SKILL.md` Module 16 §16.1–16.2, deploy interlock `../../kirby-seo-deployment/SKILL.md` Module 7 §7.6). Mid-rollout changes cannot be evaluated. This also pauses the item-6 weekly publication cadence.
+4.  Execute fixes only after checking **`status.search.google.com`** and confirming no active Google core/spam update rollout is in progress, plus **at least 7 full days** after rollout completion (canonical freeze rule `../../kirby-seo-telemetry/SKILL.md` Module 16 §16.1–16.2, deploy interlock `../../kirby-seo-deployment/SKILL.md` Module 7 §7.6). Mid-rollout changes cannot be evaluated. This also pauses the item-6 weekly publication cadence.
 5.  Re-request indexing via GSC URL Inspection only after Rules 1–7 pass on the revised page.
-6.  **Post-Gate Rollout Cadence & Flat URL Taxonomy (Steven Fudge case study on Nico | AI Ranking, `ZAQH2Gd1i9E`):** When restructuring deeply nested location paths (`/location/area/service-area/`) into clean location URLs that pass Gate 0 and Rule 1 (≥50% unique local copy researched via Perplexity), stage publication and indexing in batches sized by human editorial review capacity (the case study's **7 pages per week** was one observed pace, not a target; see [`kirby-zero-to-100-seo`](../../kirby-zero-to-100-seo/SKILL.md) Module 2) to maintain clean Googlebot crawl throughput.
+6.  **Post-Gate Rollout Cadence & Flat URL Taxonomy (Steven Fudge case study on Nico | AI Ranking, `ZAQH2Gd1i9E`):** When restructuring deeply nested location paths (`/location/area/service-area/`) into clean flat slugs (`/{service}-{town}/`) or `/locations/[city]/` URLs that pass Gate 0 and Rule 1 (`>=60%` unique local copy & `<25%` 8-word shingle overlap; never duplicating the base-town homepage for a single GBP), stage publication and indexing in batches sized by human editorial review capacity (the case study's **7 pages per week** was one observed pace, not a target; see [`kirby-zero-to-100-seo`](../../kirby-zero-to-100-seo/SKILL.md) Module 2) to maintain clean Googlebot crawl throughput.
 
 ---
 
@@ -78,12 +78,15 @@ Score every location page against Rules 1–9 before publishing; **Rule 10 is po
 
 ---
 
-### **7.10 Existing-Estate Zero-Impression Audit (Index-Bloat Pass)**
-*Source: Nov 2026 core update audit (example: 140 of 319 location pages with 0 impressions; single-source, directional).*
-1. Export GSC per-URL impressions for `/locations/` (and any `{service}-{town}` slugs) over 90 days (snapshot during the freeze; do not prune yet).
-2. Flag URLs with 0 impressions. Apply the §7.3 Existence Litmus Test and §7.5 Swap Test to each.
-3. After the freeze (`../../kirby-seo-telemetry/SKILL.md` Module 16 §16.2): failures = prune per §7.8 (301 to nearest genuinely-served page, or 410 if no equivalent per `../../kirby-seo-deployment/SKILL.md` Module 7 §7.7); passes = rewrite via Rules 1–9. Zero impressions alone is a trigger for review, not proof of a bad page (new/seasonal pages exempt for 90 days).
-4. Rule 10 extension: sitewide drag from zero-impression pages is monitored alongside `Crawled - currently not indexed`.
+### **7.10 Existing-Estate Zero-Impression Audit (60-Day Post-Index 3-Branch Triage)**
+*Source: Kasra Dash Dec 2026 21-Page Blueprint & Near-Dup Shingling (`seo.local.location_pages_and_shingling`).*
+1. Export GSC per-URL impressions for `/locations/` and any flat `{service}-{town}` slugs **60 days post-index** (measured from actual indexation date, **not** upload/publish date; snapshot during any active `status.search.google.com` rollout freeze without pruning yet).
+2. Run the §7.3 Existence Litmus Test, §7.5 8-word shingle check (`>=60%` unique & `<25%` shingle), and 5-minute collapse check on flagged URLs.
+3. After confirming no active rollout freeze on `status.search.google.com` (+ 7-day settle per `../../kirby-seo-telemetry/SKILL.md` Module 16 §16.2), execute the **3-Branch 60d Triage** (**NEVER use `noindex`** — `noindex` wastes crawl budget without clearing dead-weight drag):
+   - **Branch A — Indexed, `0 impressions` at 60d post-index:** If the URL has inbound backlinks, **`301` redirect to the `/areas/` hub** (or nearest genuinely-served parent); if unlinked, return **`410 Gone`** (never `noindex`). Seasonal services and `<60d` post-index pages are exempt.
+   - **Branch B — `Discovered - currently not indexed`:** Diagnose crawl bottleneck, TTFB (`<600ms`, target `<90ms`), internal-link depth, or slug reset before deleting.
+   - **Branch C — `Impressions > 0`, `0 clicks`:** **Keep the page** and run a title/meta-snippet/above-fold CTR optimization loop (`../../kirby-text-first-cro/SKILL.md` §12).
+4. Rule 10 extension: sitewide crawl/indexation drag from dead-weight zero-impression URLs is monitored alongside `Crawled - currently not indexed`.
 
 ---
 
