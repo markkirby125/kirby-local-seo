@@ -969,3 +969,12 @@ Google Maps is undergoing a fundamental algorithmic shift from proximity-based r
      * **Service Area Centroids**: Exact postal codes, counties, and suburb lists served.
      * **Payment & Financing**: Accepted cards, checks, commercial invoicing terms, and consumer financing partnerships.
      * **Accessibility & Amenities**: Off-street parking, wheelchair ramps, and pet accommodations.
+
+---
+
+### **3.21 The "Trust-First / Copy-Zero" Paradox & Three-Bucket Review-Mining Arbitrage (Kasra Dash Dec 2026; `kb_get("seo.ai_search.anti_bias_and_multibrand")`)**
+*   **The Established-Trade Paradox:** Established local trades frequently hold strong real-world Bucket 3 trust (e.g., 256 reviews at 4.9★, Gas Safe registration, *Which? Trusted Traders*) yet score **`0/100`** on AI attribute visibility (vs. `33/100` for structured synthetic test pages) because their websites omit plain-text Bucket 1 and Bucket 2 copy. Customers have already written the exact commercial wording inside positive and negative reviews; translating those themes onto static/SSR pages pairs real external trust with machine-readable wording for rapid AI wins.
+*   **Week-1 Three-Bucket Review-Mining Sprint:**
+    1. **Bucket 1 (Positive Lane from 5★ Reviews):** Extract buyers' exact plain-English phrasing (speed, tidy clean-up, transparent fixed pricing) plus your base town (Homepage = Base Town per Single-GBP rule; never duplicate `/base-town` slug) and deploy a concise, natural **SVO plain-text homepage fact block** in static HTML (`OAI-SearchBot`) + ping **Bing IndexNow**. Never add meta-labels like *"written for AI assistants."*
+    2. **Bucket 2 (Objection Deflection from 1–3★ Reviews):** Audit own and competitor negative reviews; flag any operational complaint repeated **`>=3x`** (surprise call-out fees, messy work, unreturned calls) and publish dedicated refutation sections/pages directly neutralizing it.
+    3. **Bucket 3 (`-brand` External Trust):** Strip uncorroborated *"best in town"* or self-only *"insured"* badges (AI `-brand` exclusion searches quote them back as skepticism warnings). Ensure insurance, regulatory IDs (Gas Safe, NCSC, Companies House), and trade listings (*Which?*, Checkatrade, GBP) live on unowned third-party domains, and verify monthly across **`10–30` clean city-qualified runs**.
