@@ -1,6 +1,6 @@
 # Module 3: Local AI Search & Review Engineering (Google Ask Maps)
 
-*Section order: sections were added over time and are not in numeric order in this file. File order is 3.1 to 3.5, 3.3.1, 3.3.2, 3.6 to 3.9, 3.6.1 to 3.6.4, 3.10, 3.1.1, then 3.11 to 3.20. Find a cited section by searching the headings for its number, not by position.*
+*Section order: sections were added over time and are not in numeric order in this file. File order is 3.1 to 3.5, 3.3.1, 3.3.2, 3.6 to 3.9, 3.6.1 to 3.6.4, 3.10, 3.1.1, then 3.11 to 3.22. Find a cited section by searching the headings for its number, not by position.*
 
 ### **3.1 Unstructured Review Token Observation**
 
@@ -978,3 +978,9 @@ Google Maps is undergoing a fundamental algorithmic shift from proximity-based r
     1. **Bucket 1 (Positive Lane from 5★ Reviews):** Extract buyers' exact plain-English phrasing (speed, tidy clean-up, transparent fixed pricing) plus your base town (Homepage = Base Town per Single-GBP rule; never duplicate `/base-town` slug) and deploy a concise, natural **SVO plain-text homepage fact block** in static HTML (`OAI-SearchBot`) + ping **Bing IndexNow**. Never add meta-labels like *"written for AI assistants."*
     2. **Bucket 2 (Objection Deflection from 1–3★ Reviews):** Audit own and competitor negative reviews; flag any operational complaint repeated **`>=3x`** (surprise call-out fees, messy work, unreturned calls) and publish dedicated refutation sections/pages directly neutralizing it.
     3. **Bucket 3 (`-brand` External Trust):** Strip uncorroborated *"best in town"* or self-only *"insured"* badges (AI `-brand` exclusion searches quote them back as skepticism warnings). Ensure insurance, regulatory IDs (Gas Safe, NCSC, Companies House), and trade listings (*Which?*, Checkatrade, GBP) live on unowned third-party domains, and verify monthly across **`10–30` clean city-qualified runs**.
+
+---
+
+### **3.22 Directory ~5-Review Sort-Order Arbitrage & Policy-Safe Cohort Rotation (Kasra Dash Dec 2026; `kb_get("seo.ai_search.offpage_topical_map")`)**
+*   **Directory ~5-Review Sort-Order Arbitrage (UK & Niche Directories — directional, single-source, unverified):** Some UK and vertical trade directories default-sort listings by review count where many incumbents hold `0–2` reviews. Pairing **unique, attribute-targeted per-directory `About` descriptions** (verifiable hard numbers, accreditations, and exact services — never copy-pasted boilerplate) with **~5 genuine reviews** has been reported to lift listings from deep pages onto Page 1 on review-sorted directories (test per directory; sort order and LLM citation weight vary by platform).
+*   **Policy-Safe Universal Cohort Rotation + Physical NFC Cards (Zero Review Gating):** Never filter by sentiment or ask only *"satisfied customers"* — selective solicitation breaches §3.16 and platform rules. This workflow is **designed to avoid review gating** under Google/Trustpilot policies and UK CMA/DMCC Act rules (verify current rules; not legal advice): invite *all* completed customers unconditionally using the §3.1 neutral invitation, assigning the target review channel **mechanically by job/invoice sequence** (never letting staff choose who gets which channel or NFC card, and never soliciting Yelp per Module 6 §6.12) across post-job email and **physical NFC review cards** while maintaining continuous GBP review velocity (§3.13 B).

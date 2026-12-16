@@ -3,7 +3,7 @@
 This skill handles Local AI Search & Review Engineering. 
 
 ## 📚 Module Index
-- **Module 3: Local AI Search & Review Engineering (Google Ask Maps, incl. §3.19 Whitespark 1.8M Study, §3.20 EXIF Reality & Local Context Saturation, §3.21 Trust-First / Copy-Zero Review-Mining Arbitrage)** -> Read `./module_3_local_ai_search_review_engineering_google_ask_maps.md`
+- **Module 3: Local AI Search & Review Engineering (Google Ask Maps, incl. §3.19 Whitespark 1.8M Study, §3.20 EXIF Reality & Local Context Saturation, §3.21 Trust-First / Copy-Zero Review-Mining Arbitrage, §3.22 Directory ~5-Review Sort Arbitrage & Policy-Safe Cohort Rotation)** -> Read `./module_3_local_ai_search_review_engineering_google_ask_maps.md`
 - **Module 4: The 90-Day $100K Local SEO Sprint Execution (Edward Sturm Ep. 845 & Ep. 1169; incl. Service-Page Dental Sitemap Blueprint & Practitioner-Sourced Subject-Matter-Expert (SME) Copy)** -> Read `./module_4_90_day_100k_local_seo_sprint_edward_sturm_ep_845.md`
 - **Module 5: Local Link Building via Community Sponsorship** -> Read `./module_5_local_links_community_sponsorship.md`
 - **Module 6: The GBP Loop, Practitioner Profiles, Profile Guard & Proximity Expansion (Mike Martin & Edward Sturm Ep. 1172, incl. §6.14 Holiday Catalog Sync)** -> Read `./module_6_gbp_loop_practitioner_profiles_profile_guard.md`
@@ -21,6 +21,7 @@ Pull live rules via `agent-kb` MCP before diverging from defaults:
 - `kb_get("seo.core_updates.dec2026_entity_and_topical_map")` — Dec 2026 4-part binary exclusion, `sole_trader_to_ltd_gap` & `warranty_gt_company_age` registry claim fixes.
 - `kb_get("seo.ops.tiered_links_pr_and_entity_defense")` — Phone Lock, complete `sameAs` hijack defense, and GBP Google-account blast-radius isolation.
 - `kb_get("seo.ai_search.anti_bias_and_multibrand")` — `-brand` anti-bias exclusion, Trust-First/Copy-Zero trade arbitrage, Three-Bucket review-mining sprint (`3x` complaint floor), and clean SVO homepage fact blocks.
+- `kb_get("seo.ai_search.offpage_topical_map")` — Directory ~5-review sort-order arbitrage (directional), mechanical universal cohort rotation + physical NFC review cards (anti-gating), and Layer-2 independent trust pillars.
 
 ## Owner Confirmation Gate
 Before submitting any edit that is hard to undo on a live Google Business Profile (business name, primary category, address or map pin, primary phone number, website URL, or a "Moved" / "Permanently Closed" suggestion on any listing), show the business owner the exact old and new value and get their explicit confirmation. Do not submit on inferred consent. Restoring an owner-approved value after an unauthorised third-party edit (Module 6 §6.9) needs no new confirmation.
