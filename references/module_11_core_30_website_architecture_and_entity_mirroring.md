@@ -75,8 +75,8 @@ Every service page inside the Core 30 architecture must adhere to a strict 6-blo
    - Publish explicit starting rates, per-unit/per-seat tiers, and cost variables (cross-reference [`kirby-text-first-cro`](../../kirby-text-first-cro/SKILL.md) §17 and Module 8 §8.1).
 5. **Linear 4-Step Customer Journey**:
    - Detail the exact 4-step operational sequence from initial call to job completion.
-6. **Pre-Seeded Conversational FAQ**:
-   - Answer 4–5 hyper-specific local pricing, emergency SLA, and technical compatibility questions using `FAQPage` / semantic heading structures.
+6. **Pre-Seeded Conversational FAQ (Two-Tier, Zero-Invention — `kb_get("seo.ai_search.about_and_faq_architecture")`)**:
+   - Answer **4–8** hyper-specific local pricing, emergency SLA, insurance coverage, and technical compatibility questions mined from real calls/chat/emails or a 20-minute owner debrief (never generic *"Write 50 FAQs"* prompts) using **plain crawlable HTML** (avoid hiding core answers in JS-only accordions) and **single-sentence brand-named BLUF** answers (no orphan `"we"`/`"it"`). Pair these page-specific FAQs with one master Brand `/faq` page (*who you serve and do not serve*). *(Schema note: Google retired `FAQPage` rich results **May 7, 2026**, GSC report/Rich Results Test **June 2026**, and GSC API support **August 2026** — treat `FAQPage` JSON-LD strictly as optional structured clarity, never for SERP accordions.)*
 
 ---
 
@@ -115,7 +115,7 @@ For single-GBP local operators, build a lean **21-Page Blueprint** before scalin
 
 1. **The 6-Page Trust Architecture (Mandatory for Local Service Entities):**
    - `/how-our-prices-work` — Exact call-out fee, first-hour increment, fixed-price scope boundaries, and **3 real example job costs**; **link directly beside the Call CTA button on every service page**.
-   - `/about` — Official founding date, years trading, verified review scores, and **indexable plain-text** license/registration numbers (never buried only in a footer logo or PDF).
+   - `/about` — Keep at root `/about` (never `/company/about/`), set `<title>` and `<h1>` to **`About [Exact Brand Name]`** (never bare *"About"* / *"About Us"*), and populate the **6 Verifiable Proof Blocks** in plain crawlable HTML (never image badges or PDFs): (1) exact founding year & years trading, (2) named staff/headcount + average years' experience, (3) plain-text insurance policy type + financial cap + statutory/license/registration numbers, (4) job-level customer reviews & mini-case studies with exact job and measurable outcome, (5) named awards/accreditations **hyperlinked directly to the external registry/listing** (preventing empty `[Brand] + awards` query fan-out backfire), and (6) a **2-sentence founder origin story**. Keep `/about` (external trust), `/faq` (audience qualification & objections), and `/brand-facts` SSOT cleanly separated with zero contradictory figures (`kb_get("seo.ai_search.about_and_faq_architecture")`).
    - `/team` — Real photographs and verifiable details of actual staff (LLMs and buyers verify who actually works there).
    - `/reviews` — Mirror Google + third-party directories (e.g., Which?, Checkatrade, Trustpilot) with **outbound links to the source profiles** (no `AggregateRating`/`Review` JSON-LD).
    - `/what-happens-when-you-call` — Who answers the phone, exact arrival window, and the engineer's first step on site.
